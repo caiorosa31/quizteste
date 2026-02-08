@@ -1,0 +1,371 @@
+<head>
+<style>
+:root {
+  --green: #22c55e;
+  --green-soft: #dcfce7;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+}
+
+
+
+
+/* ================= CARD ================= */
+.card {
+  width: 100%;
+  max-width: 760px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.08);
+  border: 2px solid var(--green);
+}
+
+/* ================= HEADER ================= */
+.quiz-header {
+  transition: opacity .3s;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-light);
+  font-size: .95rem;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+/* ================= STEPS ================= */
+.steps {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.step {
+  width: 32px;
+  height: 5px;
+  border-radius: 10px;
+  background: var(--border);
+}
+
+.step.active {
+  background: var(--green);
+}
+
+/* ================= QUESTIONS ================= */
+.question {
+  display: none;
+  animation: fade .4s ease;
+}
+
+.question.active {
+  display: block;
+}
+
+.question h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* ================= OPTIONS ================= */
+.option {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: .25s;
+  font-weight: 600;
+  text-align: center;
+}
+
+.option:hover {
+  border-color: var(--green);
+}
+
+.option.selected {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: #065f46;
+}
+
+.multi {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-left: 18px;
+  text-align: left;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.next {
+  background: var(--green);
+  color: #fff;
+}
+
+.prev {
+  background: #f3f4f6;
+  color: var(--text-dark);
+}
+
+/* ================= LOADING ================= */
+.loading-wrap {
+  text-align: center;
+}
+
+.percent {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.bar {
+  width: 100%;
+  height: 14px;
+  background: #f3f4f6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: .4s;
+}
+
+.loading-text {
+  margin-top: 20px;
+  color: var(--text-light);
+  min-height: 26px;
+  opacity: 0;
+  transition: opacity .6s;
+}
+
+/* ================= RESULT ================= */
+.result {
+  text-align: center;
+}
+
+.result h2 {
+  margin-bottom: 10px;
+}
+
+.result p {
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.cta {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 14px;
+  font-weight: 800;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+@media (max-width:600px){
+  .card {padding: 25px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="quiz-header">
+  <h1>Find Your Ideal BurnSlim Formula</h1>
+  <p class="subtitle">
+    Answer these quick questions to craft a powerful, customized solution—perfectly aligned with your body, your goals, and your lifestyle. Get ready for results you'll see and feel!
+  </p>
+
+  <div class="steps">
+    <div class="step active"></div>
+    <div class="step"></div>
+    <div class="step"></div>
+    <div class="step"></div>
+    <div class="step"></div>
+    <div class="step"></div>
+  </div>
+</div>
+
+<!-- QUESTIONS -->
+<div class="question active">
+  <h2>How many pounds would you like to lose?</h2>
+  <div class="option">Less than 10 lbs</div>
+  <div class="option">10 to 20 lbs</div>
+  <div class="option">21 to 30 lbs</div>
+  <div class="option">31 to 50 lbs</div>
+  <div class="option">More than 50 lbs</div>
+  <div class="option">I don't have a number in mind</div>
+</div>
+
+<div class="question">
+  <h2>What's your height?</h2>
+  <div class="option">Less than 4'9"</div>
+  <div class="option">4'9" to 5'2"</div>
+  <div class="option">5'2" to 5'5"</div>
+  <div class="option">5'5" to 5'9"</div>
+  <div class="option">More than 5'9"</div>
+  <button class="btn prev">Back</button>
+</div>
+
+<div class="question">
+  <h2>What's your current weight?</h2>
+  <div class="option">Less than 120 lbs</div>
+  <div class="option">121 to 140 lbs</div>
+  <div class="option">141 to 160 lbs</div>
+  <div class="option">161 to 180 lbs</div>
+  <div class="option">181 to 200 lbs</div>
+  <div class="option">More than 200 lbs</div>
+  <button class="btn prev">Back</button>
+</div>
+
+<div class="question">
+  <h2>How old are you?</h2>
+  <div class="option">Less than 20</div>
+  <div class="option">20–29</div>
+  <div class="option">30–39</div>
+  <div class="option">40–49</div>
+  <div class="option">50–59</div>
+  <div class="option">60+</div>
+  <button class="btn prev">Back</button>
+</div>
+
+<div class="question">
+  <h2>Which parts do you want to lose fat from?</h2>
+  <div class="option multi"><input type="checkbox"> Abdomen</div>
+  <div class="option multi"><input type="checkbox"> Sides</div>
+  <div class="option multi"><input type="checkbox"> Arms</div>
+  <div class="option multi"><input type="checkbox"> Hips</div>
+  <div class="option multi"><input type="checkbox"> Legs</div>
+  <div class="option multi"><input type="checkbox"> Other areas</div>
+  <button class="btn next">Continue</button>
+</div>
+
+<!-- ANALYSIS -->
+<div class="question">
+  <div class="loading-wrap">
+    <h2>Analyzing your answers</h2>
+    <div class="percent">0%</div>
+    <div class="bar"><div class="bar-fill"></div></div>
+    <div class="loading-text"></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="question">
+  <div class="result">
+    <h2>Your Formula Is Ready</h2>
+    <p>
+      We've created a personalized BurnSlim formula based on your answers to help
+      accelerate fat burning and support your metabolism.
+    </p>
+    <button class="cta">Access My Formula</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const questions = document.querySelectorAll('.question');
+const steps = document.querySelectorAll('.step');
+const header = document.querySelector('.quiz-header');
+const percent = document.querySelector('.percent');
+const bar = document.querySelector('.bar-fill');
+const text = document.querySelector('.loading-text');
+
+const messages = [
+  "Analyzing body composition…",
+  "Reviewing fat distribution…",
+  "Calculating metabolic efficiency…",
+  "Identifying stubborn fat patterns…",
+  "Matching ideal ingredients…",
+  "Optimizing formula balance…",
+  "Finalizing your personalized solution…"
+];
+
+function show(i){
+  questions.forEach(q=>q.classList.remove('active'));
+  steps.forEach(s=>s.classList.remove('active'));
+  questions[i].classList.add('active');
+  if(steps[i]) steps[i].classList.add('active');
+
+  header.style.display = (i >= questions.length - 2) ? "none" : "block";
+}
+
+document.querySelectorAll('.option').forEach(opt=>{
+  opt.onclick = ()=>{
+    if(opt.querySelector('input')){
+      opt.classList.toggle('selected');
+    } else {
+      opt.parentElement.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+      next();
+    }
+  };
+});
+
+document.querySelectorAll('.next').forEach(b=>b.onclick = next);
+document.querySelectorAll('.prev').forEach(b=>b.onclick = ()=>{current--;show(current);});
+
+function next(){
+  current++;
+  if(questions[current].querySelector('.loading-wrap')){
+    show(current);
+    let p = 0, m = 0;
+
+    const progressTimer = setInterval(()=>{
+      p += 2;
+      bar.style.width = p + "%";
+      percent.innerText = p + "%";
+      if(p >= 100){
+        clearInterval(progressTimer);
+        clearInterval(textTimer);
+        setTimeout(()=>{current++;show(current);},800);
+      }
+    },240);
+
+    const textTimer = setInterval(()=>{
+      text.style.opacity = 0;
+      setTimeout(()=>{
+        text.innerText = messages[m % messages.length];
+        text.style.opacity = 1;
+        m++;
+      },400);
+    },2200);
+
+  } else show(current);
+}
+</script>
+
+</body>
+</html>
